@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="etiqaNav(activePage)" class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" style="color: #FDB913;" th:href="@{/withdrawals/new}">
+            eTiQa <span class="text-white fw-normal">| Payout eMoney</span>
+        </a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activePage == 'new'} ? 'active fw-bold text-warning'"
+                       th:href="@{/withdrawals/new}">Request Withdrawal</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activePage == 'list'} ? 'active fw-bold text-warning'"
+                       th:href="@{/withdrawals}">Withdrawal Status</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activePage == 'banks'} ? 'active fw-bold text-warning'"
+                       th:href="@{/withdrawals/bank-accounts}">Linked Banks</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${activePage == 'transactions'} ? 'active fw-bold text-warning'"
+                       th:href="@{/transactions}">Transactions &amp; Balance (M5)</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-secondary">Customer: Adam Afifin</span>
+                <a class="btn btn-sm btn-outline-warning" th:href="@{/withdrawals/finance}">
+                    Switch to Finance Officer View
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+</body>
+</html>
