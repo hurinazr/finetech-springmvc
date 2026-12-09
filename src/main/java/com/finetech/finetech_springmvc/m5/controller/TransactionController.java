@@ -83,7 +83,7 @@ public class TransactionController {
         YearMonth selectedMonth = YearMonth.parse(statementMonth);
         YearMonth twentyFourMonthsAgo = YearMonth.now().minusMonths(24);
 
-        // M5-BR02 / M5-AC06: Reject statements older than 24 months
+        // Applying the M5-BR02 / M5-AC06: Reject statements older than 24 months
         if (selectedMonth.isBefore(twentyFourMonthsAgo)) {
             model.addAttribute("wallet", demoWallet);
             model.addAttribute("filterForm", new TransactionFilterForm());
