@@ -1,36 +1,31 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
-<nav th:fragment="etiqaNav(activePage)" class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
     <div class="container">
-        <a class="navbar-brand fw-bold" style="color: #FDB913;" th:href="@{/withdrawals/new}">
-            eTiQa <span class="text-white fw-normal">| Payout eMoney</span>
-        </a>
+        <a class="navbar-brand fw-bold" th:href="@{/profile}">FineTech</a>
         <div class="collapse navbar-collapse">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-                    <a class="nav-link" th:classappend="${activePage == 'new'} ? 'active fw-bold text-warning'"
-                       th:href="@{/withdrawals/new}">Request Withdrawal</a>
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/withdrawals}">Withdrawals (M3)</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/transactions}">Transactions (M5)</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/takaful}">Takaful (M4)</a></li>
+            </ul>
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item me-3">
+                    <a class="nav-link position-relative" th:href="@{/notifications}">
+                        Notifications
+                        <span th:if="${unreadCount != null and unreadCount > 0}"
+                              th:text="${unreadCount}"
+                              class="badge rounded-pill bg-danger">0</span>
+                    </a>
+                </li>
+                <li class="nav-item me-2">
+                    <a class="nav-link" th:href="@{/profile}">My Profile</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" th:classappend="${activePage == 'list'} ? 'active fw-bold text-warning'"
-                       th:href="@{/withdrawals}">Withdrawal Status</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" th:classappend="${activePage == 'banks'} ? 'active fw-bold text-warning'"
-                       th:href="@{/withdrawals/bank-accounts}">Linked Banks</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" th:classappend="${activePage == 'transactions'} ? 'active fw-bold text-warning'"
-                       th:href="@{/transactions}">Transactions &amp; Balance (M5)</a>
+                    <a class="btn btn-outline-light btn-sm" th:href="@{/login}">Logout</a>
                 </li>
             </ul>
-            <div class="d-flex align-items-center gap-2">
-                <span class="badge bg-secondary">Customer: Adam Afifin</span>
-                <a class="btn btn-sm btn-outline-warning" th:href="@{/withdrawals/finance}">
-                    Switch to Finance Officer View
-                </a>
-            </div>
         </div>
     </div>
 </nav>
