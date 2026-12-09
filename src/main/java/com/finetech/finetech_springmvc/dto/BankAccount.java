@@ -1,4 +1,4 @@
-package com.finetech.finetech_springmvc.m3.model;
+package com.finetech.finetech_springmvc.dto;
 
 public class BankAccount {
     private Long bankAccountId;

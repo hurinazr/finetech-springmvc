@@ -1,4 +1,4 @@
-package com.finetech.finetech_springmvc.m5.form;
+package com.finetech.finetech_springmvc.dto;
 
 import org.springframework.format.annotation.DateTimeFormat;
 import java.time.LocalDate;

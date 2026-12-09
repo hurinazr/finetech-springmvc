@@ -1,9 +1,10 @@
-package com.finetech.finetech_springmvc.m3.controller;
+package com.finetech.finetech_springmvc.controller;
 
-import com.finetech.finetech_springmvc.m3.form.WithdrawalForm;
-import com.finetech.finetech_springmvc.m3.model.BankAccount;
-import com.finetech.finetech_springmvc.m3.model.Wallet;
-import com.finetech.finetech_springmvc.m3.model.WithdrawalRequest;
+import com.finetech.finetech_springmvc.dto.BankAccount;
+import com.finetech.finetech_springmvc.dto.Wallet;
+import com.finetech.finetech_springmvc.dto.WithdrawalForm;
+import com.finetech.finetech_springmvc.dto.WithdrawalRequest;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -25,11 +26,11 @@ public class WithdrawalController {
     private long nextId = 3L;
 
     public WithdrawalController() {
-        linkedAccounts.add(new BankAccount(1L, "Maybank", "MBBEMYKL", "**** 4821", "MUHAMMAD ADAM AFIFIN BIN SANI AMRIL", "Verified"));
-        linkedAccounts.add(new BankAccount(2L, "CIMB Bank", "CIBBMYKL", "**** 9034", "MUHAMMAD ADAM AFIFIN BIN SANI AMRIL", "Verified"));
+        linkedAccounts.add(new BankAccount(1L, "Maybank", "MBBEMYKL", "**** 4821", "ALI BIN ABU", "Verified"));
+        linkedAccounts.add(new BankAccount(2L, "CIMB Bank", "CIBBMYKL", "**** 9034", "ALI BIN ABU", "Verified"));
 
-        requests.add(new WithdrawalRequest(1L, "WD-20261201-001", "Muhammad Adam Afifin", "Maybank (**** 4821)", new BigDecimal("6000.00"), "Pending Review", LocalDateTime.now().minusHours(3)));
-        requests.add(new WithdrawalRequest(2L, "WD-20261128-002", "Muhammad Adam Afifin", "CIMB Bank (**** 9034)", new BigDecimal("1200.00"), "Completed", LocalDateTime.now().minusDays(4)));
+        requests.add(new WithdrawalRequest(1L, "WD-20261201-001", "Ali bin Abu", "Maybank (**** 4821)", new BigDecimal("6000.00"), "Pending Review", LocalDateTime.now().minusHours(3)));
+        requests.add(new WithdrawalRequest(2L, "WD-20261128-002", "Ali bin Abu", "CIMB Bank (**** 9034)", new BigDecimal("1200.00"), "Completed", LocalDateTime.now().minusDays(4)));
     }
 
     // 1. Showing the Request Withdrawal Form (SCRUM-19)
@@ -71,9 +72,9 @@ public class WithdrawalController {
         // Applying the M3-BR02: <= RM 5,000 auto-approved; > RM 5,000 Pending Review
         String status;
         if (form.getAmount().compareTo(new BigDecimal("5000.00")) <= 0) {
-        status = "Approved";
+            status = "Approved";
         } else {
-        status = "Pending Review";
+            status = "Pending Review";
         }
 
         BankAccount selected = linkedAccounts.stream()
@@ -82,7 +83,7 @@ public class WithdrawalController {
 
         long id = nextId++;
         String ref = "WD-20261207-00" + id;
-        requests.add(0, new WithdrawalRequest(id, ref, "Muhammad Adam Afifin",
+        requests.add(0, new WithdrawalRequest(id, ref, "Ali bin Abu",
                 selected.getBankName() + " (" + selected.getMaskedAccountNo() + ")",
                 form.getAmount(), status, LocalDateTime.now()));
 
@@ -135,8 +136,8 @@ public class WithdrawalController {
                                  @RequestParam String accountHolderName,
                                  RedirectAttributes redirectAttributes) {
         // M3-BR01: Name match check against verified legal name
-        if (!"MUHAMMAD ADAM AFIFIN BIN SANI AMRIL".equalsIgnoreCase(accountHolderName.trim())) {
-            redirectAttributes.addFlashAttribute("errorMessage", "Bank account name must match your registered IC name (MUHAMMAD ADAM AFIFIN BIN SANI AMRIL).");
+        if (!"ALI BIN ABU".equalsIgnoreCase(accountHolderName.trim())) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Bank account name must match your registered IC name (ALI BIN ABU).");
             return "redirect:/withdrawals/bank-accounts";
         }
         String last4 = accountNumber.length() >= 4 ? accountNumber.substring(accountNumber.length() - 4) : accountNumber;

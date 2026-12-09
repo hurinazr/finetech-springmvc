@@ -1,8 +1,9 @@
-package com.finetech.finetech_springmvc.m5.controller;
+package com.finetech.finetech_springmvc.controller;
 
-import com.finetech.finetech_springmvc.m5.form.TransactionFilterForm;
-import com.finetech.finetech_springmvc.m5.model.WalletSummary;
-import com.finetech.finetech_springmvc.m5.model.WalletTransaction;
+import com.finetech.finetech_springmvc.dto.TransactionFilterForm;
+import com.finetech.finetech_springmvc.dto.WalletSummary;
+import com.finetech.finetech_springmvc.dto.WalletTransaction;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;

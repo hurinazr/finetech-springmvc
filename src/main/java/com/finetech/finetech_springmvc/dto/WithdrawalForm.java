@@ -1,4 +1,4 @@
-package com.finetech.finetech_springmvc.m3.form;
+package com.finetech.finetech_springmvc.dto;
 
 import java.math.BigDecimal;
 

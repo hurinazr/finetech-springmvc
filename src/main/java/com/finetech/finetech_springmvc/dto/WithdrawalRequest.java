@@ -1,4 +1,4 @@
-package com.finetech.finetech_springmvc.m3.model;
+package com.finetech.finetech_springmvc.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
