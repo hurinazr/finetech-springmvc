@@ -41,7 +41,7 @@ public class TransactionController {
         model.addAttribute("transactions", allTransactions);
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", 1);
-        return "m5/transaction-history";
+        return "transactions/transaction-history";
     }
 
     // 2. The Function of Search & Filter Transactions (SCRUM-34)
@@ -56,7 +56,7 @@ public class TransactionController {
                 && filterForm.getStartDate().isAfter(filterForm.getEndDate())) {
             model.addAttribute("errorMessage", "Start date cannot be later than end date.");
             model.addAttribute("transactions", allTransactions);
-            return "m5/transaction-history";
+            return "transactions/transaction-history";
         }
 
         List<WalletTransaction> filtered = allTransactions.stream()
@@ -75,7 +75,7 @@ public class TransactionController {
         }
 
         model.addAttribute("transactions", filtered);
-        return "m5/transaction-history";
+        return "transactions/transaction-history";
     }
 
     // 3.  The Official Monthly Statement Preview  (SCRUM-36)
@@ -92,7 +92,7 @@ public class TransactionController {
             model.addAttribute("currentPage", 0);
             model.addAttribute("totalPages", 1);
             model.addAttribute("errorMessage", "Statements older than 24 months must be requested from Customer Support.");
-            return "m5/transaction-history";
+            return "transactions/transaction-history";
         }
 
         List<WalletTransaction> monthlyTx = allTransactions.stream()
@@ -102,6 +102,6 @@ public class TransactionController {
         model.addAttribute("statementMonth", statementMonth);
         model.addAttribute("transactions", monthlyTx);
         model.addAttribute("wallet", demoWallet);
-        return "m5/statement-preview";
+        return "transactions/statement-preview";
     }
 }
