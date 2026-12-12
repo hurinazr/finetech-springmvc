@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Payout (M2)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <h3>Create Payout Transaction (M2-UC01)</h3>
+    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+    <form th:action="@{/m2/payouts}" th:object="${payoutForm}" method="post" class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Approved Claim ID</label>
+            <input type="text" class="form-control" th:field="*{claimId}" placeholder="CLM-2026-001" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Claimant NRIC</label>
+            <input type="text" class="form-control" th:field="*{claimantNric}" placeholder="050921-10-1234" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Wallet ID (Seed: 1001)</label>
+            <input type="number" class="form-control" th:field="*{walletId}" placeholder="1001" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Amount (MYR)</label>
+            <input type="number" step="0.01" class="form-control" th:field="*{amount}" required>
+        </div>
+        <div class="col-12">
+            <label class="form-label">Officer Actor ID (for Maker-Checker test)</label>
+            <input type="text" class="form-control" name="actor" value="claim_officer_1">
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Create Payout</button>
+            <a th:href="@{/m2/payouts}" class="btn btn-secondary">View Payout Queue</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

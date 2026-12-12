@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Payout Detail (M2)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container">
+    <h3>Payout #<span th:text="${payout.payoutId}"></span></h3>
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+    <ul class="list-group mb-4">
+        <li class="list-group-item"><strong>Claim ID:</strong> <span th:text="${payout.claimId}"></span></li>
+        <li class="list-group-item"><strong>Claimant NRIC:</strong> <span th:text="${payout.claimantNric}"></span></li>
+        <li class="list-group-item"><strong>Wallet ID:</strong> <span th:text="${payout.walletId}"></span></li>
+        <li class="list-group-item"><strong>Amount (MYR):</strong> <span th:text="${payout.amount}"></span></li>
+        <li class="list-group-item"><strong>Status:</strong> <span th:text="${payout.status}"></span></li>
+        <li class="list-group-item"><strong>Created By:</strong> <span th:text="${payout.createdBy}"></span></li>
+        <li class="list-group-item"><strong>Remarks:</strong> <span th:text="${payout.remarks}"></span></li>
+    </ul>
+
+    <form th:action="@{/m2/payouts/{id}/cancel(id=${payout.payoutId})}" method="post" class="row g-2 mb-3">
+        <div class="col-md-3"><input type="text" name="actor" value="claim_officer_1" class="form-control"></div>
+        <div class="col-md-6"><input type="text" name="reason" placeholder="Cancellation reason" class="form-control" required></div>
+        <div class="col-md-3"><button type="submit" class="btn btn-warning w-100">Cancel Payout (M2-UC02)</button></div>
+    </form>
+
+    <form th:action="@{/m2/payouts/{id}/review(id=${payout.payoutId})}" method="post" class="row g-2 mb-3">
+        <div class="col-md-3"><input type="text" name="actor" value="finance_officer_1" class="form-control"></div>
+        <div class="col-md-4"><input type="text" name="reason" placeholder="Rejection reason (if rejecting)" class="form-control"></div>
+        <div class="col-md-2"><button type="submit" name="decision" value="APPROVE" class="btn btn-success w-100">Approve</button></div>
+        <div class="col-md-3"><button type="submit" name="decision" value="REJECT" class="btn btn-danger w-100">Reject (M2-UC04)</button></div>
+    </form>
+
+    <a th:href="@{/m2/payouts}" class="btn btn-secondary">Back to Payouts</a>
+</div>
+</body>
+</html>
