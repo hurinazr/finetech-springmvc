@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Investigate Fraud Alert | Etiqa Payout System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div class="card shadow-sm border-0 mx-auto" style="max-width: 780px;">
+        <div class="card-header bg-danger text-white py-3">
+            <h5 class="mb-0 fw-bold">Fraud Alert Investigation — Alert #<span th:text="${selectedAlert.alertId}">1</span></h5>
+        </div>
+        <div class="card-body p-4">
+            <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+            <table class="table table-bordered mb-4">
+                <tbody>
+                    <tr>
+                        <th class="bg-light w-35">Customer Name</th>
+                        <td th:text="${selectedAlert.customerName}">Ali bin Abu</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Transaction Reference</th>
+                        <td class="fw-bold" th:text="${selectedAlert.transaction.referenceId}">WD-20261212-091</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Transaction Type &amp; Amount</th>
+                        <td><span th:text="${selectedAlert.transaction.type}">Withdrawal</span> — <strong class="text-danger">RM <span th:text="${#numbers.formatDecimal(selectedAlert.transaction.amount.abs(), 1, 2)}">9,800.00</span></strong></td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Triggered Rule</th>
+                        <td><strong th:text="${selectedAlert.ruleCode}">VEL-DAILY-01</strong>: <span th:text="${selectedAlert.ruleName}">Rapid High-Value Withdrawal</span></td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Device Fingerprint</th>
+                        <td><code th:text="${selectedAlert.deviceFingerprint}">FP-UNVERIFIED-MY-9981</code></td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Anomaly Risk Score</th>
+                        <td><span class="badge bg-danger fs-6" th:text="${selectedAlert.riskScore} + ' / 100'">88 / 100</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <form th:action="@{/compliance/alerts/{id}/review(id=${selectedAlert.alertId})}" th:object="${fraudReviewForm}" method="post">
+                <input type="hidden" th:field="*{alertId}" />
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Compliance Officer Disposition Decision</label>
+                    <select class="form-select" th:field="*{decision}" required>
+                        <option value="">-- Select Investigation Outcome --</option>
+                        <option value="CONFIRM_FRAUD">Confirm Fraud (Freeze Transaction &amp; Escalate STR)</option>
+                        <option value="DISMISS_FALSE_POSITIVE">Dismiss as False Positive (Clear Transaction)</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Mandatory Investigation Remarks (Encrypted &amp; Retained for 7 Years per BR-M7-03)</label>
+                    <textarea class="form-control" rows="4" th:field="*{officerRemarks}" placeholder="Enter forensic verification notes, customer callback outcome, or device verification details..." required></textarea>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a th:href="@{/compliance/alerts}" class="btn btn-outline-secondary">Back to Alerts Dashboard</a>
+                    <button type="submit" class="btn btn-danger fw-bold px-4">Submit &amp; Record Audit Log</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

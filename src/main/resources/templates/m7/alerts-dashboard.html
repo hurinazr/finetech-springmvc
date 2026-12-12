@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fraud Detection &amp; Compliance Dashboard | Etiqa Payout System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold text-danger">Flagged Suspicious Transactions (M7-UC03)</h5>
+            <span class="badge bg-dark">BNM RMiT Automated Risk Engine</span>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Alert ID</th>
+                        <th>Tx Reference</th>
+                        <th>Customer</th>
+                        <th>Triggered Rule (BR-M7-01)</th>
+                        <th>Amount</th>
+                        <th>Risk Score</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="alert : ${flaggedAlerts}">
+                        <td class="fw-bold" th:text="'#' + ${alert.alertId}">#1</td>
+                        <td th:text="${alert.transaction.referenceId}">WD-20261212-091</td>
+                        <td th:text="${alert.customerName}">Ali bin Abu</td>
+                        <td>
+                            <span class="badge bg-secondary" th:text="${alert.ruleCode}">VEL-DAILY-01</span>
+                            <div class="small text-muted" th:text="${alert.ruleName}">Rapid High-Value Withdrawal</div>
+                        </td>
+                        <td class="fw-semibold text-danger">RM <span th:text="${#numbers.formatDecimal(alert.transaction.amount.abs(), 1, 2)}">9,800.00</span></td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${alert.riskScore >= 80 ? 'bg-danger' : 'bg-warning text-dark'}"
+                                  th:text="${alert.riskScore} + '/100'">88/100</span>
+                        </td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${alert.status == 'Pending Review' ? 'bg-warning text-dark' : (alert.status == 'Confirmed Fraud' ? 'bg-danger' : 'bg-success')}"
+                                  th:text="${alert.status}">Pending Review</span>
+                        </td>
+                        <td>
+                            <a th:href="@{/compliance/alerts/{id}(id=${alert.alertId})}" class="btn btn-sm btn-primary">Investigate</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold">Immutable 7-Year AES-256 Compliance Audit Trail (BR-M7-03)</h5>
+            <span class="badge bg-success">Append-Only / Tamper-Evident</span>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-sm table-striped mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Audit ID</th>
+                        <th>Tx Ref</th>
+                        <th>Event Type</th>
+                        <th>Actor</th>
+                        <th>AES-256 Encrypted Payload</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="log : ${auditLogs}">
+                        <td th:text="${log.auditId}">1</td>
+                        <td th:text="${log.transactionRef}">WD-20261212-091</td>
+                        <td><span class="badge bg-info text-dark" th:text="${log.eventType}">FRAUD_ALERT_TRIGGERED</span></td>
+                        <td th:text="${log.actorId}">SYSTEM_RISK_ENGINE</td>
+                        <td><code class="small text-truncate d-inline-block" style="max-width: 280px;" th:text="${log.encryptedPayload}">U2FsdGVkX1...</code></td>
+                        <td class="small" th:text="${#temporals.format(log.createdAt, 'yyyy-MM-dd HH:mm:ss')}">2026-12-12 15:00:00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

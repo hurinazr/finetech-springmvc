@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Takaful Reinvestment Catalog | Etiqa Payout System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm border-start border-4 border-success">
+                <div class="card-body">
+                    <small class="text-muted text-uppercase fw-bold">Available eMoney Payout Balance</small>
+                    <h3 class="mb-0 text-success fw-bold">RM <span th:text="${#numbers.formatDecimal(wallet.availableBalance, 1, 2)}">12,500.00</span></h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm border-start border-4 border-primary">
+                <div class="card-body">
+                    <small class="text-muted text-uppercase fw-bold">Active / Pending Takaful Policies</small>
+                    <h3 class="mb-0 text-primary fw-bold" th:text="${#lists.size(policies)} + ' Policy(s)'">1 Policy(s)</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold">Eligible Etiqa Takaful Plans (Reinvest eMoney Payout)</h5>
+            <span class="badge bg-info text-dark">Shariah-Compliant</span>
+        </div>
+        <div class="card-body p-4">
+            <div class="row g-3">
+                <div class="col-md-4" th:each="prod : ${availableProducts}">
+                    <div class="card h-100 border shadow-sm">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-secondary align-self-start mb-2" th:text="${prod.coverageType}">Family &amp; Medical</span>
+                            <h5 class="card-title fw-bold" th:text="${prod.productName}">Etiqa Family Takaful Shield</h5>
+                            <p class="text-muted small mb-2">Code: <span th:text="${prod.productCode}">ETQ-FAM-01</span></p>
+                            <ul class="list-unstyled small mb-4">
+                                <li>Minimum Premium: <strong>RM <span th:text="${#numbers.formatDecimal(prod.minPremium, 1, 2)}">250.00</span></strong></li>
+                                <li>Coverage Tenure: <strong th:text="${prod.tenureMonths} + ' Months'">12 Months</strong></li>
+                            </ul>
+                            <a th:href="@{/takaful/purchase/{id}(id=${prod.productId})}" class="btn btn-warning fw-bold mt-auto w-100">
+                                Subscribe with eMoney
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">My Takaful Policies</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Certificate No</th>
+                        <th>Takaful Plan</th>
+                        <th>Premium Paid</th>
+                        <th>Beneficiary</th>
+                        <th>Expiry Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="pol : ${policies}">
+                        <td class="fw-semibold" th:text="${pol.certificateNo}">POL-20261115-001</td>
+                        <td th:text="${pol.product.productName}">Etiqa Family Takaful Shield</td>
+                        <td>RM <span th:text="${#numbers.formatDecimal(pol.premiumAmount, 1, 2)}">600.00</span></td>
+                        <td th:text="${pol.beneficiaryName}">SITI BINTI AHMAD</td>
+                        <td th:text="${pol.expiryDate}">2027-11-15</td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${pol.status == 'Active' ? 'bg-success' : 'bg-warning text-dark'}"
+                                  th:text="${pol.status}">Active</span>
+                        </td>
+                        <td>
+                            <a th:href="@{/takaful/receipt/{id}(id=${pol.policyId})}" class="btn btn-sm btn-outline-primary">Receipt</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
