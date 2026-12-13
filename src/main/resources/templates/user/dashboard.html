@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>FineTech - Customer Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="bg-light">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container pb-5">
+    <!-- Greeting Header -->
+    <div class="dashboard-header">
+        <h2 th:text="'Good afternoon, ' + ${fullName}">Good afternoon, Customer</h2>
+        <div class="login-time" th:text="'Last login: ' + ${lastLogin ?: '13 Dec 2026, 14:50'}">
+            Last login: 13 Dec 2026, 14:50
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Left Section: Latest Notifications -->
+        <div class="col-lg-8">
+            <div class="notif-card shadow-sm">
+                <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+                    <h5 class="mb-0 fw-bold">Latest notifications</h5>
+                    <a th:href="@{/notifications}" class="text-dark fw-bold text-decoration-underline small">View all</a>
+                </div>
+
+                <div class="notif-list">
+                    <!-- Dynamic Notifications (if populated from controller) -->
+                    <div th:each="notif : ${latestNotifications}" class="notif-list-item">
+                        <div class="notif-title" th:text="${notif.title}">Notification Title</div>
+                        <div class="notif-desc" th:text="${notif.message}">Notification message details.</div>
+                        <div class="notif-meta">
+                            <span class="badge-notif-type" th:text="${notif.category}">SYSTEM</span>
+                            <span th:text="${notif.createdAt}">13 Dec 2026, 14:49</span>
+                        </div>
+                    </div>
+
+                    <!-- Default Sample Items (shown until database records exist) -->
+                    <div th:if="${latestNotifications == null or #lists.isEmpty(latestNotifications)}">
+                        <div class="notif-list-item">
+                            <div class="notif-title">Policy renewal reminder</div>
+                            <div class="notif-desc">Your takaful policy renews on 31 Dec 2026.</div>
+                            <div class="notif-meta">
+                                <span class="badge-notif-type">POLICY</span>
+                                <span>13 Dec 2026, 14:49</span>
+                            </div>
+                        </div>
+                        <div class="notif-list-item">
+                            <div class="notif-title">Withdrawal approved</div>
+                            <div class="notif-desc">Your withdrawal of RM 300.00 is being processed.</div>
+                            <div class="notif-meta">
+                                <span class="badge-notif-type">WITHDRAWAL</span>
+                                <span>13 Dec 2026, 14:49</span>
+                            </div>
+                        </div>
+                        <div class="notif-list-item">
+                            <div class="notif-title">Payout completed</div>
+                            <div class="notif-desc">RM 1,250.00 has been credited to your eWallet.</div>
+                            <div class="notif-meta">
+                                <span class="badge-notif-type">PAYOUT</span>
+                                <span>13 Dec 2026, 14:49</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section: Unread Count & Quick Preferences -->
+        <div class="col-lg-4">
+            <div class="d-flex flex-column gap-3">
+                <div class="stat-card-yellow shadow-sm">
+                    <div class="stat-number" th:text="${unreadCount ?: 3}">3</div>
+                    <div class="stat-label">unread notifications</div>
+                </div>
+
+                <div class="pref-card shadow-sm">
+                    <h5>You get alerts for</h5>
+                    <ul class="pref-list">
+                        <li>Payouts</li>
+                        <li>Withdrawals</li>
+                        <li>Policy renewals</li>
+                        <li>Promotions</li>
+                    </ul>
+                    <a th:href="@{/notifications}" class="btn btn-pref btn-sm d-inline-block">Change preferences</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
