@@ -7,7 +7,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import com.finetech.finetech_springmvc.dto.RegistrationForm;
 import com.finetech.finetech_springmvc.dto.UserProfileForm;
@@ -21,21 +20,8 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public String processLogin(@RequestParam(defaultValue = "CUSTOMER") String role,
-                               jakarta.servlet.http.HttpSession session) {
-        session.setAttribute("loggedInRole", role);
-        if ("STAFF".equals(role)) {
-            return "redirect:/staff/dashboard";
-        }
-        return "redirect:/dashboard";
-    }
-
-    @GetMapping("/dashboard")
-    public String showCustomerDashboard(Model model) {
-        model.addAttribute("fullName", "Nurhurin");
-        model.addAttribute("lastLogin", "13 Dec 2026, 14:50");
-        model.addAttribute("unreadCount", 3);
-        return "user/dashboard";
+    public String processLogin() {
+        return "redirect:/profile";
     }
 
     @GetMapping("/register")
@@ -58,7 +44,7 @@ public class UserController {
     public String viewProfile(Model model) {
         model.addAttribute("userProfileForm", new UserProfileForm());
         model.addAttribute("activityLogs", Collections.emptyList());
-        model.addAttribute("unreadCount", 3);
+        model.addAttribute("unreadCount", 1);
         return "user/profile";
     }
 
