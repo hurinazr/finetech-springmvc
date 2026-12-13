@@ -90,6 +90,166 @@ body {
 }
 
 /* =========================================================
+   Customer Dashboard & Feed Components
+   ========================================================= */
+.dashboard-header {
+    margin-bottom: 2rem;
+}
+
+.dashboard-header h2 {
+    font-weight: 700;
+    color: var(--ft-black);
+    margin-bottom: 0.25rem;
+}
+
+.dashboard-header .login-time {
+    font-size: 0.88rem;
+    color: #6B7280;
+}
+
+.notif-card {
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    background-color: var(--ft-white);
+    overflow: hidden;
+}
+
+.notif-list-item {
+    position: relative;
+    padding: 1.25rem 1.5rem 1.25rem 2rem;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+.notif-list-item:last-child {
+    border-bottom: none;
+}
+
+.notif-list-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background-color: var(--ft-yellow);
+}
+
+.notif-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ft-black);
+    margin-bottom: 0.25rem;
+}
+
+.notif-desc {
+    font-size: 0.92rem;
+    color: #4B5563;
+    margin-bottom: 0.5rem;
+}
+
+.notif-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: #6B7280;
+}
+
+.badge-notif-type {
+    background-color: var(--ft-black);
+    color: var(--ft-yellow);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.stat-card-yellow {
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    background-color: var(--ft-white);
+    position: relative;
+    padding: 1.5rem;
+    overflow: hidden;
+}
+
+.stat-card-yellow::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background-color: var(--ft-yellow);
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--ft-black);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.95rem;
+    color: #4B5563;
+}
+
+.pref-card {
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    background-color: var(--ft-white);
+    padding: 1.5rem;
+}
+
+.pref-card h5 {
+    font-weight: 700;
+    color: var(--ft-black);
+    margin-bottom: 1rem;
+}
+
+.pref-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 1.5rem;
+}
+
+.pref-list li {
+    position: relative;
+    padding-left: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    color: #1F2937;
+}
+
+.pref-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--ft-yellow);
+    font-weight: bold;
+    font-size: 1.2rem;
+    top: -2px;
+}
+
+.btn-pref {
+    background-color: var(--ft-white);
+    border: 2px solid var(--ft-black);
+    color: var(--ft-black);
+    font-weight: 700;
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.btn-pref:hover {
+    background-color: var(--ft-black);
+    color: var(--ft-yellow);
+}
+
+/* =========================================================
    Split-Screen Auth Layout (Login & Register)
    ========================================================= */
 body.auth-body {
@@ -111,7 +271,6 @@ body.auth-body {
     border: 1px solid var(--ft-border-dark);
 }
 
-/* Left Visual Panel */
 .auth-visual-panel {
     background: linear-gradient(160deg, #1E1B10 0%, #121212 55%, #3B3008 100%);
     position: relative;
@@ -188,7 +347,6 @@ body.auth-body {
     width: 34px;
 }
 
-/* Right Form Panel */
 .auth-form-panel {
     padding: 2.75rem 3rem;
     color: var(--ft-white);
@@ -210,7 +368,6 @@ body.auth-body {
     text-decoration: underline;
 }
 
-/* Dark Inputs matching reference */
 .auth-input {
     background-color: var(--ft-dark-input) !important;
     border: 1px solid var(--ft-border-dark) !important;
@@ -229,7 +386,6 @@ body.auth-body {
     box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25) !important;
 }
 
-/* Role Toggle Pills (Customer / Staff) */
 .auth-role-group .btn-outline-warning {
     border-color: var(--ft-border-dark);
     color: var(--ft-text-muted);
@@ -242,22 +398,3 @@ body.auth-body {
     color: var(--ft-black);
     font-weight: 600;
 }
-
-.auth-divider {
-    display: flex;
-    align-items: center;
-    text-align: center;
-    color: var(--ft-text-muted);
-    font-size: 0.8rem;
-    margin: 1.4rem 0;
-}
-
-.auth-divider::before,
-.auth-divider::after {
-    content: "";
-    flex: 1;
-    border-bottom: 1px solid var(--ft-border-dark);
-}
-
-.auth-divider:not(:empty)::before { margin-right: 0.75rem; }
-.auth-divider:not(:empty)::after { margin-left: 0.75rem; }
