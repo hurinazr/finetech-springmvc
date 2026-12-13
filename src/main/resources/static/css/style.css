@@ -1,0 +1,263 @@
+/* =========================================================
+   FineTech Shared Theme — Yellow, White & Black
+   ========================================================= */
+:root {
+    --ft-yellow: #FACC15;
+    --ft-yellow-hover: #EAB308;
+    --ft-yellow-soft: #FEF9C3;
+    --ft-black: #121212;
+    --ft-dark-card: #1C1C1E;
+    --ft-dark-input: #2A2A2E;
+    --ft-border-dark: #3A3A40;
+    --ft-white: #FFFFFF;
+    --ft-bg-light: #F8F9FA;
+    --ft-text-muted: #9CA3AF;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--ft-bg-light);
+    color: var(--ft-black);
+}
+
+/* --- Shared Navbar (Black & Yellow) --- */
+.ft-navbar {
+    background-color: var(--ft-black) !important;
+    border-bottom: 3px solid var(--ft-yellow);
+}
+
+.ft-navbar .navbar-brand {
+    color: var(--ft-yellow) !important;
+    letter-spacing: 0.5px;
+}
+
+.ft-navbar .nav-link {
+    color: var(--ft-white) !important;
+    font-weight: 500;
+}
+
+.ft-navbar .nav-link:hover,
+.ft-navbar .nav-link.active {
+    color: var(--ft-yellow) !important;
+}
+
+/* --- Primary Buttons & Badges (Yellow with Black Text) --- */
+.btn-ft-primary,
+.btn-primary {
+    background-color: var(--ft-yellow) !important;
+    border-color: var(--ft-yellow) !important;
+    color: var(--ft-black) !important;
+    font-weight: 600;
+}
+
+.btn-ft-primary:hover,
+.btn-primary:hover {
+    background-color: var(--ft-yellow-hover) !important;
+    border-color: var(--ft-yellow-hover) !important;
+    color: var(--ft-black) !important;
+}
+
+.btn-outline-ft {
+    border: 1px solid var(--ft-black);
+    color: var(--ft-black);
+    font-weight: 500;
+}
+
+.btn-outline-ft:hover {
+    background-color: var(--ft-black);
+    color: var(--ft-yellow);
+}
+
+.badge-ft-yellow {
+    background-color: var(--ft-yellow);
+    color: var(--ft-black);
+    font-weight: 600;
+}
+
+/* --- Standard Dashboard Cards & Tables (White + Black Headers) --- */
+.card {
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    background-color: var(--ft-white);
+}
+
+.card-header {
+    background-color: var(--ft-black);
+    color: var(--ft-white);
+    border-bottom: 2px solid var(--ft-yellow);
+    border-top-left-radius: 11px !important;
+    border-top-right-radius: 11px !important;
+}
+
+/* =========================================================
+   Split-Screen Auth Layout (Login & Register)
+   ========================================================= */
+body.auth-body {
+    background-color: #262629;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.auth-container {
+    background-color: var(--ft-dark-card);
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    max-width: 1020px;
+    width: 100%;
+    border: 1px solid var(--ft-border-dark);
+}
+
+/* Left Visual Panel */
+.auth-visual-panel {
+    background: linear-gradient(160deg, #1E1B10 0%, #121212 55%, #3B3008 100%);
+    position: relative;
+    min-height: 560px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--ft-white);
+    border-radius: 16px;
+    margin: 12px;
+    overflow: hidden;
+}
+
+.auth-visual-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 65%, rgba(250, 204, 21, 0.28), transparent 60%);
+    pointer-events: none;
+}
+
+.auth-brand-logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--ft-yellow);
+    z-index: 1;
+}
+
+.auth-back-pill {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--ft-white);
+    text-decoration: none;
+    font-size: 0.82rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: background 0.2s;
+    z-index: 1;
+}
+
+.auth-back-pill:hover {
+    background-color: var(--ft-yellow);
+    color: var(--ft-black);
+}
+
+.auth-tagline-box {
+    z-index: 1;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.auth-tagline-box h4 {
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+}
+
+.auth-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.auth-dots span {
+    width: 24px;
+    height: 4px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.auth-dots span.active {
+    background-color: var(--ft-yellow);
+    width: 34px;
+}
+
+/* Right Form Panel */
+.auth-form-panel {
+    padding: 2.75rem 3rem;
+    color: var(--ft-white);
+}
+
+.auth-form-panel h2 {
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.auth-subtext {
+    color: var(--ft-text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.75rem;
+}
+
+.auth-subtext a {
+    color: var(--ft-yellow);
+    text-decoration: underline;
+}
+
+/* Dark Inputs matching reference */
+.auth-input {
+    background-color: var(--ft-dark-input) !important;
+    border: 1px solid var(--ft-border-dark) !important;
+    color: var(--ft-white) !important;
+    border-radius: 8px !important;
+    padding: 0.7rem 0.95rem !important;
+    font-size: 0.92rem;
+}
+
+.auth-input::placeholder {
+    color: #8E8E93 !important;
+}
+
+.auth-input:focus {
+    border-color: var(--ft-yellow) !important;
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25) !important;
+}
+
+/* Role Toggle Pills (Customer / Staff) */
+.auth-role-group .btn-outline-warning {
+    border-color: var(--ft-border-dark);
+    color: var(--ft-text-muted);
+    background-color: var(--ft-dark-input);
+}
+
+.auth-role-group .btn-check:checked + .btn-outline-warning {
+    background-color: var(--ft-yellow);
+    border-color: var(--ft-yellow);
+    color: var(--ft-black);
+    font-weight: 600;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--ft-text-muted);
+    font-size: 0.8rem;
+    margin: 1.4rem 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid var(--ft-border-dark);
+}
+
+.auth-divider:not(:empty)::before { margin-right: 0.75rem; }
+.auth-divider:not(:empty)::after { margin-left: 0.75rem; }
