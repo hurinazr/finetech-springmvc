@@ -32,7 +32,7 @@ public class UserController {
 
     @GetMapping("/dashboard")
     public String showCustomerDashboard(Model model) {
-        model.addAttribute("fullName", "Customer");
+        model.addAttribute("fullName", "Cust");
         model.addAttribute("lastLogin", "13 Dec 2026, 14:50");
         model.addAttribute("unreadCount", 3);
         return "user/dashboard";
