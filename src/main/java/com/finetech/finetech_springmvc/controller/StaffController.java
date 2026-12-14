@@ -7,29 +7,42 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import jakarta.servlet.http.HttpSession;
+
 @Controller
 @RequestMapping("/staff")
 public class StaffController {
 
-    // Redirects /staff/dashboard to the unified /dashboard route
     @GetMapping("/dashboard")
     public String showStaffDashboard() {
         return "redirect:/dashboard";
     }
 
-    // Module 1: Approve Customer KYC Verification
     @PostMapping("/customers/{id}/verify-kyc")
     public String verifyCustomerKyc(@PathVariable Long id) {
         return "redirect:/dashboard?kycApproved";
     }
 
-    // Module 1: Toggle Customer Account Status (ACTIVE / DEACTIVATED)
-    @PostMapping("/customers/{id}/toggle-status")
-    public String toggleCustomerStatus(@PathVariable Long id) {
+    @PostMapping("/customers/{id}/review-deactivation")
+    public String reviewDeactivation(@PathVariable Long id,
+                                     @RequestParam boolean approve,
+                                     HttpSession session) {
+        if (approve) {
+            session.setAttribute("demoAccountStatus", "DEACTIVATED");
+        } else {
+            session.setAttribute("demoAccountStatus", "ACTIVE");
+            session.removeAttribute("demoDeactivationReason");
+        }
         return "redirect:/dashboard?statusUpdated";
     }
 
-    // Module 8: Broadcast System Notification to Active Customers
+    @PostMapping("/customers/{id}/toggle-status")
+    public String toggleCustomerStatus(@PathVariable Long id, HttpSession session) {
+        String current = (String) session.getAttribute("demoAccountStatus");
+        session.setAttribute("demoAccountStatus", "DEACTIVATED".equals(current) ? "ACTIVE" : "DEACTIVATED");
+        return "redirect:/dashboard?statusUpdated";
+    }
+
     @PostMapping("/notifications/broadcast")
     public String sendBroadcast(@RequestParam String title,
                                 @RequestParam String channel,

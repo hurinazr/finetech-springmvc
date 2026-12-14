@@ -77,4 +77,11 @@ public class UserController {
     public String updateProfile(@ModelAttribute UserProfileForm form) {
         return "redirect:/profile?updated";
     }
+
+    @PostMapping("/profile/deactivate")
+    public String requestDeactivation(@RequestParam String reason, HttpSession session) {
+        session.setAttribute("demoAccountStatus", "DEACTIVATION_PENDING");
+        session.setAttribute("demoDeactivationReason", reason);
+        return "redirect:/profile?deactivationRequested";
+    }
 }
