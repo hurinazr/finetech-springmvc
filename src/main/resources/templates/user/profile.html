@@ -12,7 +12,7 @@
 <div class="container pb-5">
     <div class="mb-4">
         <h2 class="fw-bold mb-1">My Account Profile</h2>
-        <small class="text-muted">Manage your personal details, view recent account activity, or submit a deactivation request</small>
+        <small class="text-muted">Manage your personal details and view recent account activity</small>
     </div>
 
     <!-- Flash Feedback Alerts -->
@@ -22,7 +22,7 @@
     </div>
 
     <div class="row g-4">
-        <!-- LEFT COLUMN: Account Profile Details + Account Deactivation at the Bottom -->
+        <!-- LEFT COLUMN: Personal Information + Customer-Only Account Deactivation -->
         <div class="col-lg-7">
             <!-- 1. Personal Profile Card -->
             <div class="card shadow-sm">
@@ -63,8 +63,8 @@
                 </div>
             </div>
 
-            <!-- 2. Account Deactivation Card (Bottom of Profile Column) -->
-            <div class="card shadow-sm border-danger mt-4">
+            <!-- 2. Account Deactivation Card (Visible ONLY to Customers) -->
+            <div th:if="${session.loggedInRole != 'STAFF'}" class="card shadow-sm border-danger mt-4">
                 <div class="card-header fw-bold">
                     Account Deactivation
                 </div>
@@ -128,7 +128,7 @@
                                 <span class="fw-semibold">Account Login</span>
                                 <small class="text-muted">Today, 14:50</small>
                             </div>
-                            <small class="text-muted">Authenticated via Customer Portal</small>
+                            <small class="text-muted">Authenticated via Portal</small>
                         </li>
                         <li th:if="${activityLogs == null or #lists.isEmpty(activityLogs)}" class="list-group-item py-3">
                             <div class="d-flex justify-content-between">
@@ -142,7 +142,7 @@
                                 <span class="fw-semibold">Account Registered</span>
                                 <small class="text-muted">10 Dec 2026</small>
                             </div>
-                            <small class="text-muted">Initial customer onboarding completed</small>
+                            <small class="text-muted">Initial onboarding completed</small>
                         </li>
                     </ul>
                 </div>
