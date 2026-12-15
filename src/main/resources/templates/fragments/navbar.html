@@ -1,30 +1,32 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
-<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark ft-navbar mb-4">
     <div class="container">
-        <a class="navbar-brand fw-bold" th:href="@{/profile}">FineTech</a>
+        <a class="navbar-brand fw-bold" th:href="@{/dashboard}">ETIQA</a>
         <div class="collapse navbar-collapse">
             <ul class="navbar-nav me-auto">
-                <li class="nav-item"><a class="nav-link" th:href="@{/withdrawals}">Withdrawals (M3)</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/transactions}">Transactions (M5)</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/takaful}">Takaful (M4)</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/compliance/alerts}">Compliance (M7)</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/withdrawals}">Withdrawals</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/transactions}">Transactions</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/takaful}">Takaful</a></li>
             </ul>
             <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item me-3" th:if="${session.loggedInRole != null}">
+                    <span class="badge badge-ft-yellow" th:text="${session.loggedInRole}">CUSTOMER</span>
+                </li>
                 <li class="nav-item me-3">
                     <a class="nav-link position-relative" th:href="@{/notifications}">
                         Notifications
                         <span th:if="${unreadCount != null and unreadCount > 0}"
                               th:text="${unreadCount}"
-                              class="badge rounded-pill bg-danger">0</span>
+                              class="badge rounded-pill badge-ft-yellow ms-1">0</span>
                     </a>
                 </li>
-                <li class="nav-item me-2">
+                <li class="nav-item me-3">
                     <a class="nav-link" th:href="@{/profile}">My Profile</a>
                 </li>
                 <li class="nav-item">
-                    <a class="btn btn-outline-light btn-sm" th:href="@{/login}">Logout</a>
+                    <a class="btn btn-ft-primary btn-sm" th:href="@{/login}">Logout</a>
                 </li>
             </ul>
         </div>

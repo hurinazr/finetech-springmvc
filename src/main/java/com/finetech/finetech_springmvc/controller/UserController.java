@@ -7,9 +7,12 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.finetech.finetech_springmvc.dto.RegistrationForm;
 import com.finetech.finetech_springmvc.dto.UserProfileForm;
+
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class UserController {
@@ -20,8 +23,27 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public String processLogin() {
-        return "redirect:/profile";
+    public String processLogin(@RequestParam(defaultValue = "CUSTOMER") String role,
+                               HttpSession session) {
+        session.setAttribute("loggedInRole", role);
+        if ("STAFF".equals(role)) {
+            return "redirect:/staff/dashboard";
+        }
+        return "redirect:/dashboard";
+    }
+
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();
+        return "redirect:/login";
+    }
+
+    @GetMapping("/dashboard")
+    public String showCustomerDashboard(Model model) {
+        model.addAttribute("fullName", "Ali bin Abu");
+        model.addAttribute("lastLogin", "13 Dec 2026, 14:50");
+        model.addAttribute("unreadCount", 3);
+        return "user/dashboard";
     }
 
     @GetMapping("/register")
@@ -44,12 +66,19 @@ public class UserController {
     public String viewProfile(Model model) {
         model.addAttribute("userProfileForm", new UserProfileForm());
         model.addAttribute("activityLogs", Collections.emptyList());
-        model.addAttribute("unreadCount", 1);
+        model.addAttribute("unreadCount", 0);
         return "user/profile";
     }
 
     @PostMapping("/profile/update")
     public String updateProfile(@ModelAttribute UserProfileForm form) {
         return "redirect:/profile?updated";
+    }
+
+    @PostMapping("/profile/deactivate")
+    public String requestDeactivation(@RequestParam String reason, HttpSession session) {
+        session.setAttribute("demoAccountStatus", "DEACTIVATION_PENDING");
+        session.setAttribute("demoDeactivationReason", reason);
+        return "redirect:/profile?deactivationRequested";
     }
 }

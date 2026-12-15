@@ -39,7 +39,7 @@ public class WithdrawalController {
         model.addAttribute("withdrawalForm", new WithdrawalForm());
         model.addAttribute("wallet", demoWallet);
         model.addAttribute("linkedAccounts", linkedAccounts);
-        return "m3/withdrawal-form";
+        return "withdrawals/withdrawal-form";
     }
 
     // 2. The Processing of the Withdrawal Submission 
@@ -49,20 +49,20 @@ public class WithdrawalController {
             model.addAttribute("errorMessage", "Please select a verified Malaysian bank account.");
             model.addAttribute("wallet", demoWallet);
             model.addAttribute("linkedAccounts", linkedAccounts);
-            return "m3/withdrawal-form";
+            return "withdrawals/withdrawal-form";
         }
         if (form.getAmount() == null || form.getAmount().compareTo(new BigDecimal("50.00")) < 0
                 || form.getAmount().compareTo(demoWallet.getAvailableBalance()) > 0) {
             model.addAttribute("errorMessage", "Amount must be between RM 50.00 and your available balance (RM " + demoWallet.getAvailableBalance() + ").");
             model.addAttribute("wallet", demoWallet);
             model.addAttribute("linkedAccounts", linkedAccounts);
-            return "m3/withdrawal-form";
+            return "withdrawals/withdrawal-form";
         }
         if (form.getOtpCode() == null || !form.getOtpCode().matches("\\d{6}")) {
             model.addAttribute("errorMessage", "Please enter a valid 6-digit OTP sent to your mobile phone.");
             model.addAttribute("wallet", demoWallet);
             model.addAttribute("linkedAccounts", linkedAccounts);
-            return "m3/withdrawal-form";
+            return "withdrawals/withdrawal-form";
         }
 
         // Applying the M3-BR03: Immediately hold funds
@@ -98,7 +98,7 @@ public class WithdrawalController {
                 .findFirst().orElse(requests.get(0));
         model.addAttribute("withdrawalReceipt", receipt);
         model.addAttribute("wallet", demoWallet);
-        return "m3/withdrawal-receipt";
+        return "withdrawals/withdrawal-receipt";
     }
 
     // 4. Showing the Withdrawal Status History & Cancel Pending (SCRUM-20 & SCRUM-21)
@@ -106,7 +106,7 @@ public class WithdrawalController {
     public String listWithdrawals(Model model) {
         model.addAttribute("withdrawals", requests);
         model.addAttribute("wallet", demoWallet);
-        return "m3/withdrawal-list";
+        return "withdrawals/withdrawal-list";
     }
 
     @PostMapping("/{id}/cancel")
@@ -127,7 +127,7 @@ public class WithdrawalController {
     @GetMapping("/bank-accounts")
     public String showBankAccounts(Model model) {
         model.addAttribute("linkedAccounts", linkedAccounts);
-        return "m3/bank-accounts";
+        return "withdrawals/bank-accounts";
     }
 
     @PostMapping("/bank-accounts")
@@ -150,7 +150,7 @@ public class WithdrawalController {
     @GetMapping("/finance")
     public String financeApprovals(Model model) {
         model.addAttribute("withdrawals", requests);
-        return "m3/finance-approvals";
+        return "withdrawals/finance-approvals";
     }
 
     @PostMapping("/finance/{id}/decision")
