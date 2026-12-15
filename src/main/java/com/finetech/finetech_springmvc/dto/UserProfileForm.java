@@ -1,10 +1,10 @@
 package com.finetech.finetech_springmvc.dto;
 
 public class UserProfileForm {
-    private String fullName = "Ali bin Abu";
-    private String nricNumber = "050607081001";
-    private String email = "ali@gmail.com";
-    private String phoneNumber = "0123456789";
+    private String fullName;
+    private String nricNumber;
+    private String email;
+    private String phoneNumber;
     private String accountStatus = "ACTIVE";
 
     public String getFullName() { return fullName; }

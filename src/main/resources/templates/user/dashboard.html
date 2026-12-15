@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${session.loggedInRole == 'STAFF'} ? 'Etiqa - Staff Dashboard' : 'Etiqa - Customer Dashboard'">
+        Etiqa - Dashboard
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="bg-light">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container pb-5">
+
+    <!-- =========================================================
+         VIEW 1: CUSTOMER DASHBOARD (Visible only to Customers)
+         ========================================================= -->
+    <div th:if="${session.loggedInRole != 'STAFF'}">
+        <div class="dashboard-header">
+            <h2 th:text="'Good afternoon, ' + ${fullName}">Good afternoon, Ali bin Abu</h2>
+            <div class="login-time" th:text="'Last login: ' + ${lastLogin ?: '13 Dec 2026, 14:50'}">
+                Last login: 13 Dec 2026, 14:50
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left Section: Latest Notifications -->
+            <div class="col-lg-8">
+                <div class="notif-card shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+                        <h5 class="mb-0 fw-bold">Latest notifications</h5>
+                        <a th:href="@{/notifications}" class="text-dark fw-bold text-decoration-underline small">View all</a>
+                    </div>
+
+                    <div class="notif-list">
+                        <!-- Dynamic Notifications (when populated) -->
+                        <div th:each="notif : ${latestNotifications}" class="notif-list-item">
+                            <div class="notif-title" th:text="${notif.title}">Notification Title</div>
+                            <div class="notif-desc" th:text="${notif.message}">Notification message details.</div>
+                            <div class="notif-meta">
+                                <span class="badge-notif-type" th:text="${notif.category}">SYSTEM</span>
+                                <span th:text="${notif.createdAt}">13 Dec 2026, 14:49</span>
+                            </div>
+                        </div>
+
+                        <!-- Default Placeholder Items when list is empty -->
+                        <div th:if="${latestNotifications == null or #lists.isEmpty(latestNotifications)}">
+                            <div class="notif-list-item">
+                                <div class="notif-title">Policy renewal reminder</div>
+                                <div class="notif-desc">Your takaful policy renews on 31 Dec 2026.</div>
+                                <div class="notif-meta">
+                                    <span class="badge-notif-type">POLICY</span>
+                                    <span>13 Dec 2026, 14:49</span>
+                                </div>
+                            </div>
+                            <div class="notif-list-item">
+                                <div class="notif-title">Withdrawal approved</div>
+                                <div class="notif-desc">Your withdrawal of RM 300.00 is being processed.</div>
+                                <div class="notif-meta">
+                                    <span class="badge-notif-type">WITHDRAWAL</span>
+                                    <span>13 Dec 2026, 14:49</span>
+                                </div>
+                            </div>
+                            <div class="notif-list-item">
+                                <div class="notif-title">Payout completed</div>
+                                <div class="notif-desc">RM 1,250.00 has been credited to your eWallet.</div>
+                                <div class="notif-meta">
+                                    <span class="badge-notif-type">PAYOUT</span>
+                                    <span>13 Dec 2026, 14:49</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Section: Unread Count & Quick Preferences -->
+            <div class="col-lg-4">
+                <div class="d-flex flex-column gap-3">
+                    <div class="stat-card-yellow shadow-sm">
+                        <div class="stat-number" th:text="${unreadCount ?: 0}">0</div>
+                        <div class="stat-label">unread notifications</div>
+                    </div>
+
+                    <div class="pref-card shadow-sm">
+                        <h5>You get alerts for</h5>
+                        <ul class="pref-list">
+                            <li>Payouts</li>
+                            <li>Withdrawals</li>
+                            <li>Policy renewals</li>
+                            <li>Promotions</li>
+                        </ul>
+                        <a th:href="@{/notifications}" class="btn btn-pref btn-sm d-inline-block">Change preferences</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 2: STAFF DASHBOARD (Visible ONLY to Staff)
+         ========================================================= -->
+    <div th:if="${session.loggedInRole == 'STAFF'}">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-0 fw-bold">Staff Operations Dashboard</h2>
+                <small class="text-muted">Manage customer accounts, KYC verification, deactivation requests, and system notifications</small>
+            </div>
+            <div class="d-flex gap-2">
+                <a th:href="@{/withdrawals}" class="btn btn-outline-ft btn-sm">Withdrawal Reviews (M3)</a>
+                <a th:href="@{/compliance}" class="btn btn-outline-ft btn-sm">Compliance &amp; Fraud (M7)</a>
+            </div>
+        </div>
+
+        <!-- Staff Action Flash Alerts -->
+        <div th:if="${param.kycApproved}" class="alert alert-success">Customer KYC status updated to VERIFIED.</div>
+        <div th:if="${param.statusUpdated}" class="alert alert-info">Customer account status updated.</div>
+        <div th:if="${param.broadcastSent}" class="alert alert-success">System notification broadcast sent to all active customers.</div>
+
+        <!-- Staff-Only Summary Metrics -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="stat-card-yellow shadow-sm">
+                    <div class="stat-number" th:text="${totalUsers ?: 0}">0</div>
+                    <div class="stat-label">Total Registered Users</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card-yellow shadow-sm">
+                    <div class="stat-number" th:text="${pendingKycCount ?: 0}">0</div>
+                    <div class="stat-label">Pending KYC Verifications</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card-yellow shadow-sm">
+                    <div class="stat-number" th:text="${deactivatedCount ?: 0}">0</div>
+                    <div class="stat-label">Deactivated Accounts</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card-yellow shadow-sm">
+                    <div class="stat-number" th:text="${notificationsSentToday ?: 0}">0</div>
+                    <div class="stat-label">Notifications Sent Today</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Staff-Only Module 1: Customer Account, KYC & Deactivation Review Queue -->
+            <div class="col-lg-8">
+                <div class="card shadow-sm">
+                    <div class="card-header fw-bold d-flex justify-content-between align-items-center">
+                        <span>Customer Accounts &amp; Review Queue (Module 1)</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Name</th>
+                                <th>NRIC</th>
+                                <th>KYC Status</th>
+                                <th>Account</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="cust : ${customers}">
+                                <td>
+                                    <div class="fw-semibold" th:text="${cust.fullName}">Customer Name</div>
+                                    <small class="text-muted" th:text="${cust.email}">email@example.com</small>
+                                </td>
+                                <td th:text="${cust.nricNumber}">000000000000</td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${cust.kycStatus == 'VERIFIED'} ? 'bg-dark text-warning' : 'badge-ft-yellow'"
+                                          th:text="${cust.kycStatus}">PENDING</span>
+                                </td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${cust.accountStatus == 'ACTIVE'} ? 'bg-success' : (${cust.accountStatus == 'DEACTIVATION_PENDING'} ? 'bg-danger' : 'bg-secondary')"
+                                          th:text="${cust.accountStatus}">ACTIVE</span>
+                                    <div th:if="${cust.deactivationReason != null}" class="small text-danger mt-1"
+                                         th:text="'Reason: ' + ${cust.deactivationReason}"></div>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-wrap gap-1">
+                                        <!-- KYC Verification -->
+                                        <form th:if="${cust.kycStatus != 'VERIFIED'}"
+                                              th:action="@{/staff/customers/{id}/verify-kyc(id=${cust.customerId})}"
+                                              method="post">
+                                            <button type="submit" class="btn btn-sm btn-ft-primary">Verify KYC</button>
+                                        </form>
+
+                                        <!-- Review Customer Deactivation Request -->
+                                        <div th:if="${cust.accountStatus == 'DEACTIVATION_PENDING'}" class="d-flex gap-1">
+                                            <form th:action="@{/staff/customers/{id}/review-deactivation(id=${cust.customerId})}" method="post">
+                                                <input type="hidden" name="approve" value="true">
+                                                <button type="submit" class="btn btn-sm btn-danger">Approve Deactivation</button>
+                                            </form>
+                                            <form th:action="@{/staff/customers/{id}/review-deactivation(id=${cust.customerId})}" method="post">
+                                                <input type="hidden" name="approve" value="false">
+                                                <button type="submit" class="btn btn-sm btn-outline-ft">Keep Active</button>
+                                            </form>
+                                        </div>
+
+                                        <!-- Standard Status Toggle -->
+                                        <form th:if="${cust.accountStatus != 'DEACTIVATION_PENDING'}"
+                                              th:action="@{/staff/customers/{id}/toggle-status(id=${cust.customerId})}"
+                                              method="post">
+                                            <button type="submit"
+                                                    class="btn btn-sm"
+                                                    th:classappend="${cust.accountStatus == 'ACTIVE'} ? 'btn-outline-danger' : 'btn-outline-ft'"
+                                                    th:text="${cust.accountStatus == 'ACTIVE'} ? 'Deactivate' : 'Activate'">
+                                                Deactivate
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(customers)}">
+                                <td colspan="5" class="text-center text-muted py-4">No customer records or pending requests found.</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff-Only Module 8: Send System Notification Broadcast -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm">
+                    <div class="card-header fw-bold">Broadcast System Alert (Module 8)</div>
+                    <div class="card-body">
+                        <form th:action="@{/staff/notifications/broadcast}" method="post">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Alert Title</label>
+                                <input type="text" name="title" class="form-control" placeholder="e.g., Scheduled Maintenance" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Channel</label>
+                                <select name="channel" class="form-select">
+                                    <option value="IN_APP">In-App Only</option>
+                                    <option value="EMAIL">In-App + Email</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Message</label>
+                                <textarea name="message" rows="4" class="form-control" placeholder="Enter announcement for active customers..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-ft-primary w-100">Send Broadcast</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

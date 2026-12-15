@@ -2,36 +2,74 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Etiqa - Login</title>
+    <title>FineTech - Log in</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body class="bg-light">
-<div class="container mt-5" style="max-width: 440px;">
-    <div class="card shadow-sm">
-        <div class="card-body p-4">
-            <h3 class="card-title mb-3 text-center">Etiqa Login</h3>
+<body class="auth-body">
 
-            <div th:if="${param.registered}" class="alert alert-success">
-                Account registered successfully. Please log in.
+<div class="auth-container">
+    <div class="row g-0 align-items-stretch">
+        <!-- Left Visual Card -->
+        <div class="col-lg-5 d-none d-lg-flex">
+            <div class="auth-visual-panel w-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="auth-brand-logo">ETIQA</span>
+                    <a th:href="@{/register}" class="auth-back-pill">Create account &rarr;</a>
+                </div>
+                <div class="auth-tagline-box">
+                    <h4>Instant eMoney Payouts,<br>Seamless Reinvestment</h4>
+                    <div class="auth-dots">
+                        <span class="active"></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
             </div>
-            <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+        </div>
 
-            <form th:action="@{/login}" method="post">
-                <div class="mb-3">
-                    <label class="form-label">Email</label>
-                    <input type="email" name="email" class="form-control" required>
+        <!-- Right Form Panel -->
+        <div class="col-lg-7 d-flex align-items-center">
+            <div class="auth-form-panel w-100">
+                <h2>Welcome back!</h2>
+                <p class="auth-subtext">
+                    Don't have an account? <a th:href="@{/register}">Create an account</a>
+                </p>
+
+                <div th:if="${param.registered}" class="alert alert-success py-2">
+                    Account registered successfully. Please log in.
                 </div>
-                <div class="mb-3">
-                    <label class="form-label">Password</label>
-                    <input type="password" name="password" class="form-control" required>
-                </div>
-                <button type="submit" class="btn btn-primary w-100">Sign In</button>
-            </form>
-            <div class="text-center mt-3">
-                <small>New user? <a th:href="@{/register}">Create an account</a></small>
+                <div th:if="${errorMessage}" class="alert alert-danger py-2" th:text="${errorMessage}"></div>
+
+                <form th:action="@{/login}" method="post">
+                    <!-- Role Selection: Customer vs Staff -->
+                    <div class="mb-3">
+                        <label class="form-label small text-uppercase text-muted fw-semibold">Sign in as</label>
+                        <div class="btn-group w-100 auth-role-group" role="group" aria-label="Login role selection">
+                            <input type="radio" class="btn-check" name="role" id="roleCustomer" value="CUSTOMER" checked>
+                            <label class="btn btn-outline-warning py-2" for="roleCustomer">Customer</label>
+
+                            <input type="radio" class="btn-check" name="role" id="roleStaff" value="STAFF">
+                            <label class="btn btn-outline-warning py-2" for="roleStaff">Staff</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="email" name="email" class="form-control auth-input"
+                               placeholder="Email address" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <input type="password" name="password" class="form-control auth-input"
+                               placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-ft-primary w-100 py-2">Log in</button>
+                </form>
             </div>
         </div>
     </div>
 </div>
+
 </body>
 </html>
