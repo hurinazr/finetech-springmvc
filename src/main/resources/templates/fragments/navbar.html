@@ -9,6 +9,9 @@
                 <li class="nav-item"><a class="nav-link" th:href="@{/withdrawals}">Withdrawals</a></li>
                 <li class="nav-item"><a class="nav-link" th:href="@{/transactions}">Transactions</a></li>
                 <li class="nav-item"><a class="nav-link" th:href="@{/takaful}">Takaful</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/m2/payouts}">Payouts</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/m6/daily}">Daily Review</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/m6/reconciliations/new}">Reconciliation</a></li>
             </ul>
             <ul class="navbar-nav ms-auto align-items-center">
                 <li class="nav-item me-3" th:if="${session.loggedInRole != null}">
