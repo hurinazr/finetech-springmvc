@@ -9,7 +9,7 @@
 <body>
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 <div class="container">
-    <h3>Create Payout Transaction (M2-UC01)</h3>
+    <h3>Create Payout Transaction </h3>
     <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
 
     <form th:action="@{/m2/payouts}" th:object="${payoutForm}" method="post" class="row g-3">
