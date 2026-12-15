@@ -1,7 +1,8 @@
 package com.finetech.finetech_springmvc.controller;
 
-import java.util.Collections;
-
+import com.finetech.finetech_springmvc.dto.RegistrationForm;
+import com.finetech.finetech_springmvc.dto.UserProfileForm;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,14 +13,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.finetech.finetech_springmvc.dto.RegistrationForm;
 import com.finetech.finetech_springmvc.dto.UserProfileForm;
 
-import jakarta.servlet.http.HttpSession;
-
 @Controller
 public class UserController {
 
     @GetMapping({"/", "/login"})
-    public String showLogin(HttpSession session) {
-        session.removeAttribute("loggedInRole");
+    public String showLogin() {
         return "user/login";
     }
 
@@ -27,25 +25,23 @@ public class UserController {
     public String processLogin(@RequestParam(defaultValue = "CUSTOMER") String role,
                                HttpSession session) {
         session.setAttribute("loggedInRole", role);
+        if ("STAFF".equals(role)) {
+            return "redirect:/staff/dashboard";
+        }
         return "redirect:/dashboard";
     }
 
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();
+        return "redirect:/login";
+    }
+
     @GetMapping("/dashboard")
-    public String showDashboard(Model model, HttpSession session) {
-        String role = (String) session.getAttribute("loggedInRole");
-
-        if ("STAFF".equals(role)) {
-            model.addAttribute("customers", Collections.emptyList());
-            model.addAttribute("totalUsers", 0);
-            model.addAttribute("pendingKycCount", 0);
-            model.addAttribute("deactivatedCount", 0);
-            model.addAttribute("notificationsSentToday", 0);
-        } else {
-            model.addAttribute("fullName", "Customer");
-            model.addAttribute("latestNotifications", Collections.emptyList());
-            model.addAttribute("unreadCount", 0);
-        }
-
+    public String showCustomerDashboard(Model model) {
+        model.addAttribute("fullName", "Nurhurin");
+        model.addAttribute("lastLogin", "13 Dec 2026, 14:50");
+        model.addAttribute("unreadCount", 3);
         return "user/dashboard";
     }
 
@@ -58,7 +54,7 @@ public class UserController {
     @PostMapping("/register")
     public String registerCustomer(@ModelAttribute RegistrationForm registrationForm, Model model) {
         if (registrationForm.getPassword() != null &&
-                !registrationForm.getPassword().equals(registrationForm.getConfirmPassword())) {
+            !registrationForm.getPassword().equals(registrationForm.getConfirmPassword())) {
             model.addAttribute("errorMessage", "Password and confirmation password do not match.");
             return "user/register";
         }
